@@ -28,3 +28,28 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     SystemName=roadstr_g
 
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
+
+# GMS (Google Mobile Services)
+WITH_GMS := true
+
+# Telephony
+TARGET_SUPPORTS_GOOGLE_TELEPHONY := false
+
+# Fingerprint
+TARGET_CUSTOM_UDFPS := true
+
+# Display Engines
+USE_REALITY_ENGINE := true
+
+# Rendering Optimizations
+SURFACE_FLINGER_BOOST := true
+
+# SurfaceFlinger Refresh Rates
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,120)
+
+# Private Keys Setup
+-include vendor/lineage-priv/keys/keys.mk
+
+TARGET_SUPPORTS_BLUR := true
+WITH_PIXEL_LAUNCHER := false
