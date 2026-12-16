@@ -21,6 +21,7 @@ BOARD_SUPER_PARTITION_SIZE := 21541945344
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/configs/properties/product.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/properties/system.prop
 
 # Security
 BOOT_SECURITY_PATCH := 2026-08-01
