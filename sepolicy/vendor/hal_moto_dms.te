@@ -1,6 +1,4 @@
 # Stock Motorola DMS is a vendor AIDL HAL.
-hal_attribute(moto_dms)
-
 type hal_moto_dms_default, domain;
 type hal_moto_dms_default_exec, exec_type, vendor_file_type, file_type;
 type hal_moto_dms_service, service_manager_type, hal_service_type;

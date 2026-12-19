@@ -1,0 +1,21 @@
+# Motorola Dolby Codec2 store, separate from the Qualcomm codec processes.
+type hal_moto_codec2_default, domain;
+type hal_moto_codec2_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_moto_codec2_default)
+hal_server_domain(hal_moto_codec2_default, hal_codec2)
+hal_client_domain(hal_moto_codec2_default, hal_moto_dms)
+binder_use(hal_moto_codec2_default)
+
+# Codec2 linear blocks use the system DMA-BUF heap.
+allow hal_moto_codec2_default dmabuf_system_heap_device:chr_file r_file_perms;
+
+# Dolby's DDP decoder reads its existing device-specific properties.
+get_prop(hal_moto_codec2_default, vendor_moto_dolby_prop)
+
+crash_dump_fallback(hal_moto_codec2_default)
+
+# Preserve the restrictions used by the platform mediacodec domain.
+neverallow hal_moto_codec2_default { file_type fs_type }:file execute_no_trans;
+neverallow hal_moto_codec2_default domain:{ udp_socket rawip_socket } *;
+neverallow hal_moto_codec2_default { domain userdebug_or_eng(`-su') }:tcp_socket *;

@@ -1,0 +1,2 @@
+# Declare shared DMS HAL attributes before any service domain uses them.
+hal_attribute(moto_dms)

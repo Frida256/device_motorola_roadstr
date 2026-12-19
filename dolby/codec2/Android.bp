@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "vendor.dolby.media.c2-aidl-service",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    defaults: ["libcodec2-aidl-defaults"],
+    srcs: ["service.cpp"],
+    init_rc: ["vendor.dolby.media.c2-aidl-service.rc"],
+    vintf_fragments: ["vendor.dolby.media.c2-aidl-service.xml"],
+    shared_libs: [
+        "libavservices_minijail",
+        "libbase",
+        "libcodec2_store_dolby",
+    ],
+    required: [
+        "libcodec2_soft_ac4dec",
+        "libcodec2_soft_ddpdec",
+    ],
+}

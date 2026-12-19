@@ -65,6 +65,10 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += device/motorola/roadstr/configs/vi
 # Inherit the source-built Dolby frontend only.
 $(call inherit-product, hardware/dolby/dolby.mk)
 
+# Dolby Codec2 (AIDL, Motorola roadstr)
+PRODUCT_PACKAGES += \
+    vendor.dolby.media.c2-aidl-service
+
 # Inherit from motorola sm8750-common
 $(call inherit-product, device/motorola/sm8750-common/common.mk)
 

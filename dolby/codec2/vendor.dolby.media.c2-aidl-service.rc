@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor-dolby-media-c2-hal /vendor/bin/hw/vendor.dolby.media.c2-aidl-service
+    class hal
+    user mediacodec
+    group mediadrm camera drmrpc system
+    ioprio rt 4
+    interface aidl android.hardware.media.c2.IComponentStore/default9
