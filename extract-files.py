@@ -53,6 +53,13 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     'vendor/lib64/hw/anc.hal.so': blob_fixup()
         .add_needed('libion.so'),
+
+    # Dolby AIDL compatibility
+    'vendor/lib64/soundfx/libswdapaidl.so': blob_fixup()
+        .replace_needed(
+            'libaudio_aidl_conversion_common_ndk.so',
+            'libaudio_aidl_conversion_common_ndk_prebuilt.so'
+        ),
 }
 
 extract_fns: extract_fns_user_type = {

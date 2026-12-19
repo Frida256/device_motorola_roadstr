@@ -1,0 +1,4 @@
+persist.vendor.audio.dolby.tws_tuning             u:object_r:vendor_moto_dolby_prop:s0 exact bool
+ro.vendor.dolby.dap_bypassed_on_tiny_volume        u:object_r:vendor_moto_dolby_prop:s0 exact
+vendor.dolby.dap.param.tee                         u:object_r:vendor_moto_dolby_prop:s0 exact
+vendor.dolby.mi.metadata.log                       u:object_r:vendor_moto_dolby_prop:s0 exact

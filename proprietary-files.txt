@@ -783,3 +783,17 @@ vendor/firmware/tiktap_config.txt
 vendor/firmware/tiktap_params.bin
 vendor/firmware/tiktap_wave.bin
 vendor/firmware/zlh_incomingcall_RTP.bin
+
+# Motorola Dolby DAP (AIDL, roadstr)
+vendor/bin/hw/vendor.dolby.dms.service
+vendor/etc/dolby/dax-default.xml
+vendor/etc/init/dms-service.rc
+vendor/etc/vintf/manifest/dms-service.xml
+vendor/lib64/libdapparamstorage.so
+vendor/lib64/libdlbdsservice.so
+vendor/lib64/libdlbpreg.so
+vendor/lib64/libdmshal.so
+vendor/lib64/soundfx/libswdapaidl.so
+vendor/lib64/vendor.dolby.dms-V1-ndk.so
+vendor/lib64/vendor.dolby.hardware.dms@2.0.so
+vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so;FIX_SONAME
