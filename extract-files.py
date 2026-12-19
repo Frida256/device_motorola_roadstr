@@ -58,7 +58,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/soundfx/libswdapaidl.so': blob_fixup()
         .replace_needed(
             'libaudio_aidl_conversion_common_ndk.so',
-            'libaudio_aidl_conversion_common_ndk_prebuilt.so'
+            'libaudio_aidl_conversion_common_ndk_dolby.so'
         ),
 }
 
