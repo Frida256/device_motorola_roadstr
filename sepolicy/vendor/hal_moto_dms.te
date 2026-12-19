@@ -1,0 +1,25 @@
+# Stock Motorola DMS is a vendor AIDL HAL.
+hal_attribute(moto_dms)
+
+type hal_moto_dms_default, domain;
+type hal_moto_dms_default_exec, exec_type, vendor_file_type, file_type;
+type hal_moto_dms_service, service_manager_type, hal_service_type;
+type vendor_moto_dolby_data_file, file_type, data_file_type;
+
+init_daemon_domain(hal_moto_dms_default)
+hal_server_domain(hal_moto_dms_default, hal_moto_dms)
+hal_client_domain(hal_audio_default, hal_moto_dms)
+hal_attribute_service(hal_moto_dms, hal_moto_dms_service)
+
+binder_use(hal_moto_dms_default)
+binder_call(hal_moto_dms_client, hal_moto_dms_server)
+binder_call(hal_moto_dms_server, hal_moto_dms_client)
+
+# Init creates this dedicated parameter-storage directory.
+allow vendor_init vendor_moto_dolby_data_file:dir create_dir_perms;
+allow hal_moto_dms_default vendor_moto_dolby_data_file:dir create_dir_perms;
+allow hal_moto_dms_default vendor_moto_dolby_data_file:file create_file_perms;
+
+get_prop(hal_moto_dms_default, vendor_moto_dolby_prop)
+get_prop(hal_audio_default, vendor_moto_dolby_prop)
+set_prop(vendor_init, vendor_moto_dolby_prop)

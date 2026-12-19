@@ -31,5 +31,8 @@ VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 BOARD_AVB_ROLLBACK_INDEX := 50
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(BOARD_AVB_ROLLBACK_INDEX)
 
+# Dolby AIDL service policy
+BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/roadstr/sepolicy/vendor
+
 # Vendor
 include vendor/motorola/roadstr/BoardConfigVendor.mk

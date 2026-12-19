@@ -58,6 +58,13 @@ ODM_MANIFEST_N_FILES := $(LOCAL_PATH)/configs/vintf/sku/manifest_n.xml
 ODM_MANIFEST_NES_FILES := $(LOCAL_PATH)/configs/vintf/sku/manifest_nes.xml
 ODM_MANIFEST_NV_FILES := $(LOCAL_PATH)/configs/vintf/sku/manifest_nv.xml
 
+# Motorola Dolby DAP (AIDL)
+TARGET_MOTO_KERA_EFFECTS_CONFIG := device/motorola/roadstr/configs/audio/audio_effects_dolby.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += device/motorola/roadstr/configs/vintf/dolby_framework_matrix.xml
+
+# Inherit the source-built Dolby frontend only.
+$(call inherit-product, hardware/dolby/dolby.mk)
+
 # Inherit from motorola sm8750-common
 $(call inherit-product, device/motorola/sm8750-common/common.mk)
 
