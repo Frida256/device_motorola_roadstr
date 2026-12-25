@@ -74,3 +74,6 @@ $(call inherit-product, device/motorola/sm8750-common/common.mk)
 
 # Vendor
 $(call inherit-product, vendor/motorola/roadstr/roadstr-vendor.mk)
+
+# Moto Camera 5
+$(call inherit-product, vendor/motorola/motocamera/motocamera.mk)
