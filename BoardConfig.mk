@@ -36,3 +36,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/roadstr/sepolicy/vendor
 
 # Vendor
 include vendor/motorola/roadstr/BoardConfigVendor.mk
+
+# Moto Camera
+-include vendor/motorola/motocamera/BoardConfigMotCamera.mk
